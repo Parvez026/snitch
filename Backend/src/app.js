@@ -38,10 +38,12 @@ app.use(cors({
 
 app.use(passport.initialize());
 
+console.log("GOOGLE CALLBACK URL:", process.env.GOOGLE_CALLBACK_URL);
+
 passport.use(new GoogleStrategy({
     clientID: config.GOOGLE_CLIENT_ID,
     clientSecret: config.GOOGLE_CLIENT_SECRET,
-    callbackURL: process.env.GOOGLE_CALLBACK_URL || "http://localhost:3000/api/auth/google/callback"
+    callbackURL: process.env.GOOGLE_CALLBACK_URL
 }, (accessToken, refreshToken, profile, done) => {
     return done(null, profile);
 }));
