@@ -113,7 +113,7 @@ export const googleCallback = async (req, res) => {
 
     res.cookie("token", token)
 
-    res.redirect("http://localhost:5173/")
+    res.redirect(process.env.FRONTEND_URL || "http://localhost:5173/");
 }
 
 export const getMe = async (req, res) => {
